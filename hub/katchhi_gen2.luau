@@ -107,7 +107,9 @@ _G.KatchiPostServerInfo = postServerInfo
 -- Hidden by default: marker animations replicate to the server and other clients.
 _G.KatchiSocketAnimIds = {}
 _G.KatchiCommandCodes = {}
-_G.KatchiReceiverOff = true
+-- NOTE: do NOT set KatchiReceiverOff here: that flag's early `return` is at
+-- chunk scope and would abort the entire script before the UI is built.
+-- The receiver stays inert because both tables above are empty.
 
 local _stealthNames = {}
 local function stealthName(key)
