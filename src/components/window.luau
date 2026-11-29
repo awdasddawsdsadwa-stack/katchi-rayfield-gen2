@@ -658,7 +658,7 @@ function Window.new(properties)
         callback = function()
             -- Katchi fork: closing asks first; only "Yes" unloads for good.
             self:Popup({
-                title = "Close menu?",
+                title = "Close Katchi Hub?",
                 content = "Are you sure you want to permanently close the UI? Any unsaved changes will be lost.",
                 options = {
                     { text = "No", style = "neutral" },

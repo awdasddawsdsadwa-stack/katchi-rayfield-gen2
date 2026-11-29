@@ -1837,7 +1837,7 @@ BackgroundTransparency=1,Parent=L.topbar})L.actionsListLayout=L:Create('UIListLa
 FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
 HorizontalAlignment.Right,SortOrder=Enum.SortOrder.LayoutOrder,Parent=L.actionContainer})L.rfSettings=L:CreateTab{name=
 'Settings',customOrder=1000,neglectSelector=true,forgetState=true}ac(ab.Parent.action).new(L,{name='Close',icon
-=ai.icons.close,order=1,callback=function()L:Popup{title='Close menu?',content=
+=ai.icons.close,order=1,callback=function()L:Popup{title='Close Katchi Hub?',content=
 [[Are you sure you want to permanently close the UI? Any unsaved changes will be lost.]],options={{text='No',style=
 'neutral'},{text='Yes',style='danger',callback=function()L:Unload()end}}}end})L.minimiseAction=ac(ab.Parent.action).new(
 L,{name='Minimise',icon=ai.icons.minimise,order=2,callback=function()L:ToggleHide()end})L.settingsAction=ac(ab.Parent.
