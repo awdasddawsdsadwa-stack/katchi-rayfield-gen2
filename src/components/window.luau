@@ -226,7 +226,7 @@ function Window.new(properties)
     local layout = resolveLayout(properties.sidebarLayout or properties.SidebarLayout)
 
     local self = setmetatable({
-        name = properties.name or properties.Name or "Rayfield Window",
+        name = properties.name or properties.Name or "Interface",
         subheading = properties.subtitle or properties.Subtitle,
         layout = layout,
         size = fitWindowSize(layout.mode),
@@ -234,7 +234,7 @@ function Window.new(properties)
         connections = {},
 
         icon = properties.icon or properties.Icon,
-        showName = properties.showName or properties.ShowName or "Rayfield",
+        showName = properties.showName or properties.ShowName or "Menu",
         showIcon = properties.showIcon or properties.ShowIcon or constants.icons.rayfield,
         -- collapse to a round badge rather than an icon-and-label pill
         showIconOnly = properties.showIconOnly or properties.ShowIconOnly or false,
@@ -641,7 +641,7 @@ function Window.new(properties)
     })
 
     self.rfSettings = self:CreateTab({
-        name = "Rayfield Settings",
+        name = "Settings",
         customOrder = 1000,
 
         neglectSelector = true,
@@ -658,7 +658,7 @@ function Window.new(properties)
         callback = function()
             -- Katchi fork: closing asks first; only "Yes" unloads for good.
             self:Popup({
-                title = "Close Katchi Hub?",
+                title = "Close menu?",
                 content = "Are you sure you want to permanently close the UI? Any unsaved changes will be lost.",
                 options = {
                     { text = "No", style = "neutral" },
@@ -1786,7 +1786,7 @@ function Window:_buildSettingsUI()
     self.rfSettings:CreateToggle({
         name = "Usage analytics",
         description = "Sends anonymous counts of which parts of this window are used, so it can be "
-            .. "made better. Never your name, what you type or your messages. sirius.menu/privacy",
+            .. "made better. Never your name, what you type or your messages. This build has analytics disabled.",
         value = self.settings.usageAnalytics,
         callback = function(state)
             self.settings.usageAnalytics = state

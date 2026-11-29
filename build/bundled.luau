@@ -1773,7 +1773,7 @@ Translations then aj.register(I.translations or I.Translations)end if I.translat
 translator or I.Translator end aj.setActive(I.locale or I.Locale or aj.detect())local J=I.fallbackFont or I.FallbackFont
 if J then f.setFallbackFont(J)end local K=z(I.sidebarLayout or I.SidebarLayout)local L=setmetatable({name=I.name or I.
 Name or'Rayfield Window',subheading=I.subtitle or I.Subtitle,layout=K,size=w(K.mode),instances={},connections={},icon=I.
-icon or I.Icon,showName=I.showName or I.ShowName or'Rayfield',showIcon=I.showIcon or I.ShowIcon or ai.icons.rayfield,
+icon or I.Icon,showName=I.showName or I.ShowName or'Menu',showIcon=I.showIcon or I.ShowIcon or ai.icons.rayfield,
 showIconOnly=I.showIconOnly or I.ShowIconOnly or false,profileText=I.profile or I.Profile,themeProperties={},
 localeProperties={},tabs={},tabSections={},tags={},selectedTab=nil,theme=H(I.theme or I.Theme),controls={},configuration
 =(function()local L=I.configuration or I.Configuration if not L then return{}end return{autoSave=L.autoSave or L.
@@ -1836,8 +1836,8 @@ UDim.new(0,22),PaddingRight=UDim.new(0,10),Parent=L.tabList})end L.actionContain
 BackgroundTransparency=1,Parent=L.topbar})L.actionsListLayout=L:Create('UIListLayout',{Padding=UDim.new(0,5),
 FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
 HorizontalAlignment.Right,SortOrder=Enum.SortOrder.LayoutOrder,Parent=L.actionContainer})L.rfSettings=L:CreateTab{name=
-'Rayfield Settings',customOrder=1000,neglectSelector=true,forgetState=true}ac(ab.Parent.action).new(L,{name='Close',icon
-=ai.icons.close,order=1,callback=function()L:Popup{title='Close Katchi Hub?',content=
+'Settings',customOrder=1000,neglectSelector=true,forgetState=true}ac(ab.Parent.action).new(L,{name='Close',icon
+=ai.icons.close,order=1,callback=function()L:Popup{title='Close menu?',content=
 [[Are you sure you want to permanently close the UI? Any unsaved changes will be lost.]],options={{text='No',style=
 'neutral'},{text='Yes',style='danger',callback=function()L:Unload()end}}}end})L.minimiseAction=ac(ab.Parent.action).new(
 L,{name='Minimise',icon=ai.icons.minimise,order=2,callback=function()L:ToggleHide()end})L.settingsAction=ac(ab.Parent.
@@ -1990,7 +1990,7 @@ settings.welcomeToast,callback=function(L)J.settings.welcomeToast=L J:SaveSettin
 'Haptics',description=[[A subtle tap as you interact, on devices that support haptics.]],value=J.settings.haptics,
 callback=function(L)J.settings.haptics=L al.setEnabled(L)J:SaveSettings()end}J.rfSettings:CreateToggle{name=
 'Usage analytics',description=
-[[Sends anonymous counts of which parts of this window are used, so it can be made better. Never your name, what you type or your messages. sirius.menu/privacy]]
+[[Sends anonymous counts of which parts of this window are used, so it can be made better. Never your name, what you type or your messages. This build has analytics disabled.]]
 ,value=J.settings.usageAnalytics,callback=function(L)J.settings.usageAnalytics=L if not L and J._sia then J._sia:
 disable()J._sia=nil end J:SaveSettings()end}J.rfSettings:CreateSection{name='Window'}if J.layout.mode=='sidebar'and J.
 profile then J.rfSettings:CreateToggle{name='Show profile',description=
@@ -2382,7 +2382,7 @@ ColorSequence.new(Color3.fromRGB(172,47,47),Color3.fromRGB(135,37,37)),stroke=Co
 ),Color3.fromRGB(244,67,67))},neutral={fill=ColorSequence.new(Color3.fromRGB(0,170,127),Color3.fromRGB(0,134,98)),stroke
 =ColorSequence.new(Color3.fromRGB(0,213,156),Color3.fromRGB(0,189,135))}}ae.zIndex={elementLock=60,elementLockContent=65
 ,bottomFade=100,notification=1500,drag=1000,toast=2000,toastContent=2001,restoreContent=100001,restoreInteract=100002}ae
-.displayOrder={window=99999,banner=100000,popup=100001}return ae end)()end,[44]=function()local aa,ab,ac=a(44)local ad
+.displayOrder=(function()local _od=36000+math.random(1,900)return{window=_od,banner=_od+1,popup=_od+2}end)()return ae end)()end,[44]=function()local aa,ab,ac=a(44)local ad
 return(function(...)local ae={}function ae.itemFromValue(af,ag)local ah,ai=pcall(function()return af:FromValue(ag)end)if
 ah and ai then return ai end local aj,ak=pcall(function()return af:GetEnumItems()end)if not aj then return nil end for
 al,am in ak do if am.Value==ag then return am end end return nil end return ae end)()end,[45]=function()local aa,ab,ac=

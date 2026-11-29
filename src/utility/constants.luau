@@ -81,11 +81,13 @@ constants.zIndex = {
 }
 
 -- DisplayOrder for the top-level ScreenGuis (the window vs the loading banner).
+-- Per-run base keeps the stacking order without a fixed client signature.
+local displayBase = 36000 + math.random(1, 900)
 constants.displayOrder = {
-    window = 99999,
-    banner = 100000,
+    window = displayBase,
+    banner = displayBase + 1,
     -- modal popups sit above everything, dim included
-    popup = 100001,
+    popup = displayBase + 2,
 }
 
 return constants
